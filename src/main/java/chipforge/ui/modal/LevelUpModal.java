@@ -57,9 +57,19 @@ public final class LevelUpModal extends Modal {
         Icons.glyph(ui, 3, px, y + 72, 44, Palette.alpha(Palette.AMBER, 230));
         ui.textShadow(I18n.t("level.upTitle", "n", level), px + 54, y + 62, 34, Palette.AMBER);
         ui.text(I18n.t("level.upSub", "name", st.levelName(level)), px + 54, y + 116, 12, Palette.CYAN);
-        ui.wrap(I18n.t("level.desc"), px, y + 148, pw, 11, Palette.DIM, 17);
+        ui.wrap(I18n.t("level.desc"), px, y + 148, pw - 150, 11, Palette.DIM, 17);
         ui.text(I18n.t("hud.score") + ": " + I18n.num(st.score), px, y + 196, 12, Palette.INK);
-        ui.textRight(I18n.t("level.perk", "n", level), px + pw, y + 196, 10, Palette.GREEN);
+        ui.text(I18n.t("level.perk", "n", level), px, y + 218, 10, Palette.GREEN);
+
+        java.awt.image.BufferedImage por = chipforge.ui.Art.portrait();
+        if (por != null) {
+            int size = 120, ix = px + pw - size - 4, iy = y + 46;
+            ui.fill(ix - 4, iy - 4, size + 8, size + 8, Palette.alpha(Palette.BLACK, 150));
+            ui.border(ix - 2, iy - 2, size + 4, size + 4, Palette.alpha(Palette.AMBER, 170), 2);
+            chipforge.ui.Art.cover(ui.g, por, ix, iy, size, size);
+        }
+        ui.text(I18n.t("level.company", "name", st.companyName()), px, y + h - 40, 10,
+                Palette.alpha(Palette.CYAN, 220));
 
         if (ui.button(I18n.t("common.ok"), px + pw - 200, y + h - 66, 200, 46, Ui.Kind.GOLD)) {
             closed = true;

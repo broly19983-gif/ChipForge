@@ -1427,6 +1427,90 @@ public final class I18n {
         put(PT, EN, ES, "contracts.refreshNote", "Pedidos renovam a cada dia",
                 "Requests refresh every day", "Los pedidos se renuevan cada día");
         put(PT, EN, ES, "finance.start", "Capital inicial", "Starting capital", "Capital inicial");
+        put(PT, EN, ES, "scene.place", "{place} · {city}", "{place} · {city}", "{place} · {city}");
+        put(PT, EN, ES, "scene.place.garage", "Garagem emprestada", "Borrowed garage", "Garaje prestado");
+        put(PT, EN, ES, "scene.place.bedroom", "Quarto-oficina", "Bedroom workshop", "Habitación-taller");
+        put(PT, EN, ES, "scene.place.lab", "Laboratório próprio", "Own laboratory", "Laboratorio propio");
+        put(PT, EN, ES, "tab.workshop", "Oficina", "Workshop", "Taller");
+        put(PT, EN, ES, "tab.contracts", "Contratos", "Contracts", "Contratos");
+        put(PT, EN, ES, "tab.market", "Mercado", "Market", "Mercado");
+        put(PT, EN, ES, "tab.team", "Equipe", "Team", "Equipo");
+        put(PT, EN, ES, "tab.research", "P&D", "R&D", "I+D");
+        put(PT, EN, ES, "tab.infra", "Infra", "Infra", "Infra");
+        put(PT, EN, ES, "tab.finance", "Finanças", "Finance", "Finanzas");
+        put(PT, EN, ES, "tab.products", "Produtos", "Products", "Productos");
+        put(PT, EN, ES, "products.title", "Produtos da marca", "Brand products", "Productos de la marca");
+        put(PT, EN, ES, "products.sub", "Batize seus modelos e venda na vitrine",
+                "Name your own models and sell them", "Nombra tus modelos y véndelos");
+        put(PT, EN, ES, "products.brand", "Marca: {name}", "Brand: {name}", "Marca: {name}");
+        put(PT, EN, ES, "products.count", "{n} modelos registrados", "{n} models registered",
+                "{n} modelos registrados");
+        put(PT, EN, ES, "products.showcase", "Vitrine: {n}", "Showcase: {n}", "Vitrina: {n}");
+        put(PT, EN, ES, "products.emptyTitle", "Sua marca ainda não tem modelos.",
+                "Your brand has no models yet.", "Tu marca aún no tiene modelos.");
+        put(PT, EN, ES, "products.emptyBody",
+                "Vá até a Oficina, escolha as peças do PC e clique em \"Registrar modelo\" para dar um nome ao seu projeto. "
+                        + "Depois produza para a vitrine e venda por conta própria.",
+                "Open the Workshop, pick the PC parts and hit \"Register model\" to name your design. "
+                        + "Then build units for the showcase and sell them on your own.",
+                "Abre el Taller, elige las piezas del PC y pulsa \"Registrar modelo\" para nombrar tu diseño. "
+                        + "Luego produce unidades para la vitrina y véndelas por tu cuenta.");
+        put(PT, EN, ES, "products.goWorkshop", "Ir para a oficina", "Go to the workshop", "Ir al taller");
+        put(PT, EN, ES, "products.vitrine", "Vitrine", "Showcase", "Vitrina");
+        put(PT, EN, ES, "products.vitrineEmpty",
+                "Nenhuma unidade pronta. Produza um modelo para começar a vender.",
+                "No units ready. Produce a model to start selling.",
+                "Ninguna unidad lista. Produce un modelo para empezar a vender.");
+        put(PT, EN, ES, "products.shopRevenue", "Receita da vitrine: {v}", "Showcase revenue: {v}",
+                "Ingresos de la vitrina: {v}");
+        put(PT, EN, ES, "products.sold", "Unidades vendidas: {n}", "Units sold: {n}", "Unidades vendidas: {n}");
+        put(PT, EN, ES, "products.sellAll", "Vender vitrine (92%)", "Sell showcase (92%)", "Vender vitrina (92%)");
+        put(PT, EN, ES, "products.soldToast", "Vitrine: {n} unidade(s) por {v}",
+                "Showcase: {n} unit(s) for {v}", "Vitrina: {n} unidad(es) por {v}");
+        put(PT, EN, ES, "products.quality", "Qualidade {v}%", "Quality {v}%", "Calidad {v}%");
+        put(PT, EN, ES, "products.cost", "Custo {v}", "Cost {v}", "Coste {v}");
+        put(PT, EN, ES, "products.price", "Preço {v}", "Price {v}", "Precio {v}");
+        put(PT, EN, ES, "products.unitsShort", "prontas: {n}", "ready: {n}", "listas: {n}");
+        put(PT, EN, ES, "products.produce", "Produzir 1", "Produce 1", "Producir 1");
+        put(PT, EN, ES, "products.useInContract", "Usar no contrato", "Use in contract", "Usar en contrato");
+        put(PT, EN, ES, "products.applied", "Peças de {name} aplicadas no contrato",
+                "{name} parts applied to the contract", "Piezas de {name} aplicadas al contrato");
+        put(PT, EN, ES, "products.readyToBuild", "peças em estoque", "parts in stock", "piezas en stock");
+        put(PT, EN, ES, "products.missingParts", "faltam peças", "missing parts", "faltan piezas");
+        put(PT, EN, ES, "products.cantProduce", "Precisa das peças em estoque e de horas livres.",
+                "Needs the parts in stock and free hours.", "Necesitas las piezas en stock y horas libres.");
+        put(PT, EN, ES, "products.produced", "{name} saiu da bancada. Já está na vitrine!",
+                "{name} left the bench. It is on the showcase!", "¡{name} salió del banco y ya está en la vitrina!");
+        put(PT, EN, ES, "products.registered", "Modelo \"{name}\" registrado na marca!",
+                "Model \"{name}\" registered to your brand!", "¡Modelo \"{name}\" registrado en tu marca!");
+        put(PT, EN, ES, "products.myModels", "Seus modelos:", "Your models:", "Tus modelos:");
+        put(PT, EN, ES, "workshop.register", "Registrar modelo", "Register model", "Registrar modelo");
+        put(PT, EN, ES, "workshop.registerHint", "Dê um nome ao seu projeto",
+                "Give your design a name", "Ponle nombre a tu diseño");
+        put(PT, EN, ES, "name.companyTitle", "Nome da sua marca", "Your brand name", "Nombre de tu marca");
+        put(PT, EN, ES, "name.companyHint",
+                "Esse nome aparece na oficina, nos contratos e na vitrine.",
+                "This name shows up in the workshop, contracts and showcase.",
+                "Este nombre aparece en el taller, los contratos y la vitrina.");
+        put(PT, EN, ES, "name.productTitle", "Nome do modelo", "Model name", "Nombre del modelo");
+        put(PT, EN, ES, "name.productHint",
+                "Batize o PC que você acabou de montar. As peças viram um modelo reutilizável.",
+                "Name the PC you just built. Its parts become a reusable model.",
+                "Nombra el PC que acabas de montar. Sus piezas se vuelven un modelo reutilizable.");
+        put(PT, EN, ES, "name.random", "Sortear", "Random", "Sortear");
+        put(PT, EN, ES, "name.keys", "Digite com o teclado · Backspace apaga · Enter confirma",
+                "Type with the keyboard · Backspace deletes · Enter confirms",
+                "Escribe con el teclado · Retroceso borra · Enter confirma");
+        put(PT, EN, ES, "name.confirm", "Começar", "Start", "Empezar");
+        put(PT, EN, ES, "name.create", "Registrar", "Register", "Registrar");
+        put(PT, EN, ES, "menu.slogan", "DIA 1: GARAGEM. DIA 100: IMPÉRIO.",
+                "DAY 1: GARAGE. DAY 100: EMPIRE.", "DÍA 1: GARAJE. DÍA 100: IMPERIO.");
+        put(PT, EN, ES, "level.company", "Marca: {name}", "Brand: {name}", "Marca: {name}");
+        put(PT, EN, ES, "menu.you", "você", "you", "tú");
+        put(PT, EN, ES, "toast.welcomeCompany", "Bem-vindo à {name}!", "Welcome to {name}!", "¡Bienvenido a {name}!");
+        put(PT, EN, ES, "deliver.product", "Entregue: {name}", "Delivered: {name}", "Entregado: {name}");
+        put(PT, EN, ES, "day.showcaseSales", "Vitrine: {n} unidade(s) · {v}",
+                "Showcase: {n} unit(s) · {v}", "Vitrina: {n} unidad(es) · {v}");
         put(PT, EN, ES, "scene.status", "Nível {n} · {name} · {a}/{b} vagas",
                 "Level {n} · {name} · {a}/{b} slots", "Nivel {n} · {name} · {a}/{b} puestos");
         put(PT, EN, ES, "toast.needStock", "Compre as peças que faltam",

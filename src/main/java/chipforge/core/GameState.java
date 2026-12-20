@@ -22,10 +22,13 @@ import chipforge.sim.Market;
 
 /** Todo o estado de uma partida. Serializável para os saves. */
 public final class GameState implements Serializable {
-    private static final long serialVersionUID = 3L;
-    public static final int SAVE_VERSION = 3;
+    private static final long serialVersionUID = 4L;
+    public static final int SAVE_VERSION = 4;
 
     public int saveVersion = SAVE_VERSION;
+
+    /* identidade da marca */
+    public String company = "ChipForge";
 
     /* progresso */
     public int day = 1;
@@ -65,6 +68,11 @@ public final class GameState implements Serializable {
     public final Map<String, Double> priceMod = new LinkedHashMap<>();
     public final Map<String, Integer> supply = new LinkedHashMap<>();
     public final Map<Long, Map<String, String>> drafts = new LinkedHashMap<>();
+    public final List<chipforge.data.OwnedProduct> products = new ArrayList<>();
+    public final Map<String, Integer> showcase = new LinkedHashMap<>();
+    public int unitsSold = 0;
+    public double shopRevenue = 0;
+    public long productSeq = 1;
 
     public GameState() {}
 
@@ -93,7 +101,54 @@ public final class GameState implements Serializable {
         for (Map.Entry<Long, Map<String, String>> e : o.drafts.entrySet()) {
             drafts.put(e.getKey(), new LinkedHashMap<>(e.getValue()));
         }
+        company = o.company;
+        products.clear(); products.addAll(o.products);
+        showcase.clear(); showcase.putAll(o.showcase);
+        unitsSold = o.unitsSold;
+        shopRevenue = o.shopRevenue;
+        productSeq = o.productSeq;
     }
+
+    /* ================================================================== *
+     *  MARCA / PRODUTOS PRÓPRIOS
+     * ================================================================== */
+    public String companyName() {
+        if (company == null || company.trim().isEmpty()) return I18n.t("app.name");
+        return company.trim();
+    }
+
+    public chipforge.data.OwnedProduct product(String id) {
+        for (chipforge.data.OwnedProduct p : products) if (p.id.equals(id)) return p;
+        return null;
+    }
+
+    /** Modelo registrado cujas peças batem exatamente com o rascunho informado. */
+    public chipforge.data.OwnedProduct matchProduct(Map<String, String> parts) {
+        if (parts == null || parts.isEmpty()) return null;
+        for (chipforge.data.OwnedProduct p : products) {
+            if (p.parts.equals(parts)) return p;
+        }
+        return null;
+    }
+
+    public int showcaseUnits(String productId) {
+        Integer v = showcase.get(productId);
+        return v == null ? 0 : v;
+    }
+
+    public int showcaseTotal() {
+        int n = 0;
+        for (int v : showcase.values()) n += v;
+        return n;
+    }
+
+    public int stockOfProduct(chipforge.data.OwnedProduct p) {
+        for (Map.Entry<String, String> e : p.parts.entrySet()) {
+            if (stock(e.getValue()) < 1) return 0;
+        }
+        return 1;
+    }
+
 
     /* ================================================================== *
      *  NOVA PARTIDA

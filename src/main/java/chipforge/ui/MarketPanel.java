@@ -32,6 +32,9 @@ public final class MarketPanel implements Panel {
     public String titleKey() { return "market.title"; }
 
     @Override
+    public String shortKey() { return "tab.market"; }
+
+    @Override
     public String subKey() { return "market.sub"; }
 
     @Override

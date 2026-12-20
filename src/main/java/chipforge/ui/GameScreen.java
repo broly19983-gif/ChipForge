@@ -60,7 +60,8 @@ public final class GameScreen {
                 new TeamPanel(this),
                 new ResearchPanel(this),
                 new InfraPanel(this),
-                new FinancePanel(this)
+                new FinancePanel(this),
+                new ProductsPanel(this)
         };
     }
 
@@ -90,6 +91,7 @@ public final class GameScreen {
     private void resolveBench(double score) {
         if (benchContract == null || benchParts == null) return;
         final String clientName = benchContract.client;
+        final Map<String, Part> partsDelivered = benchParts;
         Simulator.Outcome o = Simulator.deliver(st, benchContract, benchParts, score, rnd);
         benchContract = null;
         benchParts = null;
@@ -109,6 +111,10 @@ public final class GameScreen {
         toast(I18n.money(o.payment) + " · " + I18n.t("workshop.quality") + " " + quality, 1);
         Audio.coin();
 
+        if (partsDelivered != null && !o.needSleep && o.ok) {
+            String brand = ProductsPanel.matchName(st, partsDelivered);
+            if (brand != null) toast(I18n.t("deliver.product", "name", brand), 1);
+        }
         if (o.completed) {
             toast(I18n.t("contracts.completed", "name", clientName), 1);
             if (o.bonus > 0) toast(I18n.t("contracts.bonus", "v", I18n.money(o.bonus)), 1);
@@ -227,18 +233,18 @@ public final class GameScreen {
             if (modal != null && modal.closed) modal = null;
             return;
         }
-        if (code >= KeyEvent.VK_1 && code <= KeyEvent.VK_7) {
+        if (code >= KeyEvent.VK_1 && code <= KeyEvent.VK_9 && code - KeyEvent.VK_1 < panels.length) {
             tab = code - KeyEvent.VK_1;
             Audio.click();
             return;
         }
         switch (code) {
             case KeyEvent.VK_LEFT:
-                tab = (tab + 6) % 7;
+                tab = (tab + panels.length - 1) % panels.length;
                 Audio.click();
                 break;
             case KeyEvent.VK_RIGHT:
-                tab = (tab + 1) % 7;
+                tab = (tab + 1) % panels.length;
                 Audio.click();
                 break;
             case KeyEvent.VK_N:
@@ -290,15 +296,18 @@ public final class GameScreen {
 
     private void drawScene(Ui ui) {
         int y = HUD_H, h = SCENE_H;
-        Art.cover(ui.g, Art.bedroom(), 0, y, Ui.W, h);
+        Art.cover(ui.g, Art.scene(st.level), 0, y, Ui.W, h);
         ui.fill(0, y, Ui.W, h, new Color(5, 9, 15, 60));
         Art.shade(ui.g, 0, y, Ui.W, h, 90, 170, 26);
         ui.fill(0, y + h - 2, Ui.W, 2, Palette.alpha(Palette.BLACK, 200));
 
-        ui.textShadow(I18n.t("scene.sub", "city", I18n.t("scene.city")), 22, y + h - 62, 22, Palette.WHITE);
+        ui.textShadow(st.companyName(), 22, y + h - 76, 24, Palette.WHITE);
+        ui.text(I18n.t("scene.place", "place", I18n.t(Art.sceneNameKey(st.level)),
+                        "city", I18n.t("scene.city")),
+                22, y + h - 48, 13, new Color(0x9F, 0xDC, 0xF0));
         ui.text(I18n.t("scene.status", "n", st.level, "name", st.levelName(st.level),
                         "a", st.staff.size(), "b", st.capacity()),
-                22, y + h - 30, 11, new Color(0xA9, 0xC4, 0xDC));
+                22, y + h - 26, 11, new Color(0xA9, 0xC4, 0xDC));
 
         int hour = 8 + (int) Math.round((1 - st.hoursLeft / Math.max(1, st.hoursPerDay())) * 12);
         hour = Math.max(8, Math.min(23, hour));
@@ -380,7 +389,7 @@ public final class GameScreen {
 
         int x = 16;
         for (int i = 0; i < panels.length; i++) {
-            String label = (i + 1) + " " + I18n.t(panels[i].titleKey());
+            String label = (i + 1) + " " + I18n.t(panels[i].shortKey());
             int w = ui.textWidth(label, 11) + 34;
             boolean active = i == tab;
             boolean hov = ui.hover(x, y + 8, w, TABS_H - 16);

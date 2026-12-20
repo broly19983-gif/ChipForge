@@ -158,6 +158,16 @@ public final class Simulator {
             }
         }
 
+        // vitrine da marca vende sozinha
+        int[] sold = new int[1];
+        double shop = chipforge.ui.ProductsPanel.dailySales(st, rnd, sold);
+        if (sold[0] > 0) {
+            st.earn(shop, I18n.t("products.vitrine"));
+            st.unitsSold += sold[0];
+            st.shopRevenue += shop;
+            ev.add(new Event(I18n.t("day.showcaseSales", "n", sold[0], "v", I18n.money(shop)), EV_GOOD));
+        }
+
         Market.rollDay(st, rnd);
         ContractFactory.refillOffers(st, rnd);
         ContractFactory.refreshCandidates(st, rnd);

@@ -8,6 +8,7 @@ import chipforge.core.GameState;
 import chipforge.core.I18n;
 import chipforge.core.Settings;
 import chipforge.ui.modal.Modal;
+import chipforge.ui.modal.NameModal;
 import chipforge.ui.modal.SavesModal;
 import chipforge.ui.modal.SettingsModal;
 
@@ -18,7 +19,7 @@ public final class MenuScreen {
     private Modal modal;
     private int sel = 0;
 
-    public Runnable onNewGame;
+    public Consumer<String> onNewGame;
     public Consumer<GameState> onLoadGame;
 
     public MenuScreen(Settings settings) {
@@ -46,6 +47,7 @@ public final class MenuScreen {
         Art.vignette(ui.g, Ui.W, Ui.H, 60);
 
         drawLogo(ui);
+        drawPortrait(ui);
 
         int bw = 420, bh = 62, gap = 16;
         int bx = (Ui.W - bw) / 2;
@@ -78,6 +80,17 @@ public final class MenuScreen {
         ui.scanlines();
     }
 
+    private void drawPortrait(Ui ui) {
+        java.awt.image.BufferedImage por = Art.portrait();
+        if (por == null) return;
+        int pw = 168, px = 58, py = 296;
+        ui.fill(px - 6, py - 6, pw + 12, pw + 12, Palette.alpha(Palette.BLACK, 150));
+        ui.border(px - 3, py - 3, pw + 6, pw + 6, Palette.alpha(Palette.CYAN, 170), 2);
+        Art.cover(ui.g, por, px, py, pw, pw);
+        ui.fill(px, py + pw - 4, pw, 4, Palette.alpha(Palette.CYAN, 120));
+        ui.textCenter(I18n.t("menu.you"), px + pw / 2, py + pw + 12, 10, Palette.alpha(Palette.INK, 190));
+    }
+
     private void drawLogo(Ui ui) {
         // "chip" desenhado em blocos
         int cx = Ui.W / 2, cy = 150;
@@ -97,14 +110,16 @@ public final class MenuScreen {
         int tx = cx - (wa + wb) / 2;
         ui.textShadow(a, tx + 6, 236, size, Palette.WHITE);
         ui.textShadow(b, tx + wa, 236, size, Palette.CYAN);
-        ui.textCenter(I18n.t("menu.tagline"), cx, 314, 12, new Color(0x9F, 0xD8, 0xE8));
-        ui.fill(cx - 130, 334, 260, 2, Palette.alpha(Palette.CYAN, 90));
+        ui.textCenter(I18n.t("menu.tagline"), cx, 310, 12, new Color(0x9F, 0xD8, 0xE8));
+        ui.textCenter(I18n.t("menu.slogan"), cx, 329, 12, Palette.AMBER);
     }
 
     private void activate(int i) {
         Audio.accept();
         if (i == 0) {
-            if (onNewGame != null) onNewGame.run();
+            modal = new NameModal("name.companyTitle", "name.companyHint", false, null, nm -> {
+                if (onNewGame != null) onNewGame.accept(nm);
+            });
         } else if (i == 1) {
             modal = new SavesModal(null, st -> {
                 if (onLoadGame != null) onLoadGame.accept(st);

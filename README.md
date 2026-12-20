@@ -8,7 +8,11 @@
 
 ChipForge é um jogo desktop de verdade: **sem navegador, sem HTML/JS, sem dependências externas**.
 Todo o desenho é feito em um canvas 1280×720 com escala inteira (pixel perfect), fontes bitmap e
-um cenário pixel art do quarto/ oficina.
+cenários pixel art que **evoluem com a sua carreira**: garagem emprestada → quarto-oficina →
+laboratório próprio.
+
+Você começa dando um nome à sua marca, monta os PCs, batiza cada projeto e vende os seus modelos
+na vitrine.
 
 ---
 
@@ -18,6 +22,7 @@ um cenário pixel art do quarto/ oficina.
 - [Requisitos](#requisitos)
 - [Compilar e executar](#compilar-e-executar)
 - [Controles](#controles)
+- [Sua marca e seus modelos](#sua-marca-e-seus-modelos)
 - [Sistemas do jogo](#sistemas-do-jogo)
   - [Contratos](#contratos)
   - [Oficina e montagem](#oficina-e-montagem)
@@ -38,14 +43,17 @@ um cenário pixel art do quarto/ oficina.
 
 ## Como jogar (rápido)
 
-1. **Novo Jogo** no menu.
+1. **Novo Jogo** no menu e **digite o nome da sua marca** (ou sorteie um).
 2. Aba **Contratos**: aceite um pedido (cliente, modelo, quantidade, prazo e pagamento).
 3. Aba **Oficina**: clique em cada slot e escolha a peça. O painel da direita mostra qualidade
    estimada, compatibilidade, consumo, horas e pagamento.
 4. **Montar + testar**: pare o marcador na faixa verde (tensão/clock) para ganhar qualidade.
-5. Aba **Mercado** para comprar peças em falta (ou use “Comprar tudo que falta” na oficina).
-6. **Dormir (N)** para virar o dia: chegam pedidos novos, o mercado muda de preço e as contas vencem.
-7. Reinvista o lucro em pesquisa, equipe e infraestrutura para produzir mais e melhor.
+5. Clique em **Registrar modelo** para dar um nome ao seu projeto: ele vira um modelo da marca,
+   reutilizável na oficina e vendável na aba **Produtos**.
+6. Aba **Mercado** para comprar peças em falta (ou use “Comprar tudo que falta” na oficina).
+7. Aba **Produtos** para produzir unidades para a vitrine e vender todos os dias.
+8. **Dormir (N)** para virar o dia: chegam pedidos novos, o mercado muda de preço e as contas vencem.
+9. Reinvista o lucro em pesquisa, equipe e infraestrutura para produzir mais e melhor.
 
 O objetivo é chegar ao **nível 10** (“Lenda do hardware”) antes de quebrar. Três dias seguidos no
 vermelho = falência.
@@ -95,7 +103,7 @@ java -jar ChipForge.jar
 O projeto inclui dois utilitários de linha de comando:
 
 ```bash
-# gera as 15 telas principais em PNG (modo headless, ótimo para revisar layout)
+# gera as 18 telas principais em PNG (modo headless, ótimo para revisar layout)
 java -Djava.awt.headless=true -cp out/classes chipforge.tools.Snapshots pasta/de/saida
 ```
 
@@ -104,8 +112,9 @@ java -Djava.awt.headless=true -cp out/classes chipforge.tools.Snapshots pasta/de
 | Ação | Teclado | Mouse / toque |
 |------|---------|---------------|
 | Navegar no menu | ↑ ↓ / W S | passar o mouse e clicar |
+| Digitar nome (marca/modelo) | A–Z, 0–9, espaço, Backspace, Enter | campo de texto + botões |
 | Confirmar | Enter / Espaço | clique |
-| Trocar de aba | 1 … 7 | clique nas abas |
+| Trocar de aba | 1 … 8 | clique nas abas |
 | Montar + testar | Espaço / Enter | botão **Montar + testar** |
 | Parar o marcador da bancada | Espaço | clique |
 | Dormir (virar o dia) | N | botão **Dormir** |
@@ -118,6 +127,24 @@ java -Djava.awt.headless=true -cp out/classes chipforge.tools.Snapshots pasta/de
 
 O jogo aceita mouse e toque (no desktop, o toque chega como evento de mouse), além de todo o
 fluxo por teclado.
+
+## Sua marca e seus modelos
+
+Esta é a parte "crie o seu próprio hardware":
+
+- **Nome da marca**: escolhido no começo do jogo (campo de texto com teclado) e exibido na cena,
+  nos produtos e nos relatórios. Dá para sortear um nome pronto se preferir.
+- **Modelos próprios**: depois de montar um PC na oficina, o botão **Registrar modelo** abre uma
+  caixa de texto para você batizar o projeto (ex.: *TITAN PRIME*). As peças escolhidas ficam
+  salvas como um modelo reutilizável, com qualidade estimada, custo e preço sugerido.
+- **Guias rápidas na oficina**: os modelos registrados aparecem no rodapé da oficina — um clique
+  aplica todas as peças no contrato atual.
+- **Aba Produtos**: catálogo da marca com fábrica caseira e vitrine:
+  - **Produzir 1** consome as peças do estoque e horas do dia para gerar uma unidade pronta;
+  - a **vitrine** vende sozinha a cada dia, com chance maior para modelos de qualidade alta;
+  - **Vender vitrine (92%)** liquida o estoque na hora;
+  - **Usar no contrato** aplica o modelo no pedido selecionado.
+- Entregar um contrato usando um modelo da marca mostra **“Entregue: TITAN PRIME”** no resultado.
 
 ## Sistemas do jogo
 
@@ -137,6 +164,7 @@ quantidade, prazo e pagamento por unidade.
 
 ### Oficina e montagem
 
+- 8 abas: **Oficina, Contratos, Mercado, Equipe, P&D, Infra, Finanças e Produtos**.
 - 9 categorias de peças: **CPU, placa de vídeo, placa-mãe, memória RAM, cooler, fonte,
   armazenamento, gabinete e monitor**.
 - Cada peça tem marca, geração/versão, tier (**C, B, A, S**) e especificações reais
@@ -208,7 +236,8 @@ Apagões acontecem quando o consumo passa da geração — sem bateria, você pe
 
 ### Progressão, níveis e pontuação
 
-10 níveis, de **“Quarto emprestado”** a **“Lenda do hardware”**. Reputação sobe com entregas
+10 níveis, de **“Quarto emprestado”** a **“Lenda do hardware”**, com **cenário que muda**: garagem
+(níveis 1–3), quarto-oficina (4–6) e laboratório próprio (7–10). Reputação sobe com entregas
 boas e cai com atrasos, falhas e abandono. Cada nível libera modelos maiores, mais vagas,
 pedidos melhores e preços mais altos — e cobra mais aluguel e exigência de qualidade.
 
@@ -222,6 +251,7 @@ registrado no save.
 - **Áudio** é sintetizado em tempo de execução: efeitos (cliques, moedas, erros, aceite) e uma
   trilha chiptune opcional geradas por uma thread de áudio em PCM 16-bit — sem arquivos de som e
   sem bibliotecas. Se a máquina não tiver dispositivo de áudio, o jogo segue normalmente.
+- **Compatibilidade de saves**: esta versão (v4) não carrega saves antigos de versões anteriores.
 - **Saves**: 3 slots manuais + salvamento automático ao dormir, em
   `~/.chipforge/saves/slot*.sav` (`%USERPROFILE%\.chipforge` no Windows).
   Salvar rápido com **S**.
@@ -229,7 +259,7 @@ registrado no save.
 ## Estrutura do projeto
 
 ```
-assets/                          cenário pixel art do quarto-oficina
+assets/                          cenários pixel art (garagem, quarto, laboratório) + retrato do personagem
 docs/screenshots/                capturas usadas neste README
 src/main/java/chipforge/
 ├── Main.java                    entrada (java -jar)
@@ -242,14 +272,15 @@ src/main/java/chipforge/
 │   ├── Saves.java               3 slots + autosave
 │   └── Audio.java               síntese de efeitos
 ├── data/                        catálogo de peças, personas, modelos, pesquisa, equipe, infra
+│   └── OwnedProduct.java        modelo próprio batizado pelo jogador
 ├── sim/
 │   ├── Contract.java            pedido + progresso
 │   ├── ContractFactory.java     geração de pedidos (prazo e preço)
 │   ├── Market.java              preços, estoque do dia, tendências
 │   ├── Build.java               compatibilidade, qualidade, horas, custo
 │   └── Simulator.java           entrega, reputação, dia, falência
-├── ui/                          telas, painéis, widgets e ícones pixel
-│   └── modal/                   bancada, seletor de peças, saves, configurações, level up…
+├── ui/                          telas, painéis (inclui ProductsPanel), widgets e ícones pixel
+│   └── modal/                   bancada, seletor de peças, caixa de nome, saves, level up…
 └── tools/Snapshots.java         gerador de capturas headless (desenvolvimento)
 ```
 
@@ -271,6 +302,16 @@ src/main/java/chipforge/
 |---|---|
 | ![](docs/screenshots/05-equipe.png) | ![](docs/screenshots/13-nivel.png) |
 
+| Produtos da marca | Dando nome ao modelo |
+|---|---|
+| ![](docs/screenshots/16-produtos.png) | ![](docs/screenshots/17-nome.png) |
+
+Da garagem ao laboratório:
+
+| Nível 3 · garagem | Nível 9 · laboratório |
+|---|---|
+| ![](docs/screenshots/02-oficina.png) | ![](docs/screenshots/18-imperio.png) |
+
 Ajuda rápida (**F1**) e configurações (**☰**) ficam sempre a um clique:
 
 ![Ajuda](docs/screenshots/15-ajuda.png)
@@ -283,8 +324,11 @@ Java2D)** with no external dependencies.
 - Build: `./build.sh` (or `build.bat`), then `./run.sh`.
 - Requires JDK 17+. The game renders to a 1280×720 canvas with nearest-neighbour scaling, so the
   pixels stay crisp at any window size.
-- Take contracts, pick parts for each slot (compatibility, tier and client affinity matter), pass
-  the bench timing test, buy stock, research upgrades, hire staff and keep the lights on.
+- Start by naming your brand, then take contracts, pick parts for each slot (compatibility, tier
+  and client affinity matter), pass the bench timing test, buy stock, research upgrades, hire staff
+  and keep the lights on.
+- Register your own named models ("TITAN PRIME"), produce units for the showcase and sell them daily.
+- The backdrop evolves with your career: borrowed garage → bedroom workshop → own laboratory.
 - Full keyboard **and** mouse/touch support, three save slots plus autosave, and PT-BR / EN / ES.
 
 ## Licença

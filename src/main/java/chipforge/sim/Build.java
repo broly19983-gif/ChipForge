@@ -150,6 +150,11 @@ public final class Build {
         return Math.round(c.model().hours * st.buildTimeMult() * 10) / 10.0;
     }
 
+    /** horas para montar um modelo próprio (um pouco mais rápido que um contrato) */
+    public static double hoursFor(GameState st, chipforge.data.ProductModel m) {
+        return Math.round(m.hours * st.buildTimeMult() * 7) / 10.0;
+    }
+
     public static boolean isGamer(String modelId) {
         return !ModelCatalog.OFFICE.equals(modelId);
     }

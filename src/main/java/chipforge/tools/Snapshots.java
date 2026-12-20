@@ -22,6 +22,7 @@ import chipforge.ui.modal.BenchModal;
 import chipforge.ui.modal.PartPickerModal;
 import chipforge.ui.modal.EndModal;
 import chipforge.ui.modal.HelpModal;
+import chipforge.ui.modal.NameModal;
 import chipforge.ui.modal.LevelUpModal;
 import chipforge.ui.modal.SavesModal;
 import chipforge.ui.modal.SettingsModal;
@@ -61,6 +62,7 @@ public final class Snapshots {
         st.score = 1450;
         st.day = 4;
         st.tempC = 31;
+        st.company = "NEXUS TECH";
         st.rp = 9;
         st.infra.put("solar", 1);
         st.staff.add(chipforge.data.StaffCatalog.random(3, new Random(3)));
@@ -108,6 +110,32 @@ public final class Snapshots {
         game.modal = null;
         game.open(new EndModal(st, false, () -> {}, () -> {}, () -> {}));
         shot(game, dir + "/14-fim.png");
+
+        game.modal = null;
+        game.tab = 7;
+        // registra dois modelos da marca para a aba de produtos
+        Map<String, Part> sug2 = Simulator.suggest(st, c);
+        chipforge.data.OwnedProduct m1 = chipforge.ui.ProductsPanel.register(st, "TITAN PRIME", c, sug2, 74);
+        chipforge.data.OwnedProduct m2 = chipforge.ui.ProductsPanel.register(st, "NITRO MAX", c, sug2, 58);
+        st.showcase.put(m1.id, 2);
+        st.showcase.put(m2.id, 1);
+        st.unitsSold = 3;
+        st.shopRevenue = 7400;
+        shot(game, dir + "/16-produtos.png");
+
+        game.modal = null;
+        game.open(new NameModal("name.productTitle", "name.productHint", true, null, n -> {}));
+        shot(game, dir + "/17-nome.png");
+
+        game.modal = null;
+        st.level = 9;
+        st.rep = 9500;
+        st.staff.clear();
+        st.staff.add(chipforge.data.StaffCatalog.random(5, new Random(9)));
+        st.staff.add(chipforge.data.StaffCatalog.random(5, new Random(10)));
+        st.staff.add(chipforge.data.StaffCatalog.random(4, new Random(11)));
+        game.tab = 0;
+        shot(game, dir + "/18-imperio.png");
 
         game.modal = null;
         game.open(new HelpModal());

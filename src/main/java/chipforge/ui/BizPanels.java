@@ -37,6 +37,9 @@ final class TeamPanel implements Panel {
     public String titleKey() { return "team.title"; }
 
     @Override
+    public String shortKey() { return "tab.team"; }
+
+    @Override
     public String subKey() { return "team.sub"; }
 
     @Override
@@ -152,6 +155,9 @@ final class ResearchPanel implements Panel {
     public String titleKey() { return "research.title"; }
 
     @Override
+    public String shortKey() { return "tab.research"; }
+
+    @Override
     public String subKey() { return "research.sub"; }
 
     @Override
@@ -239,6 +245,9 @@ final class InfraPanel implements Panel {
     public String titleKey() { return "infra.title"; }
 
     @Override
+    public String shortKey() { return "tab.infra"; }
+
+    @Override
     public String subKey() { return "infra.sub"; }
 
     @Override
@@ -313,6 +322,9 @@ final class FinancePanel implements Panel {
 
     @Override
     public String titleKey() { return "finance.title"; }
+
+    @Override
+    public String shortKey() { return "tab.finance"; }
 
     @Override
     public String subKey() { return "finance.sub"; }

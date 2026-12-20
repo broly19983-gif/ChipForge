@@ -25,6 +25,9 @@ public final class ContractsPanel implements Panel {
     public String titleKey() { return "contracts.title"; }
 
     @Override
+    public String shortKey() { return "tab.contracts"; }
+
+    @Override
     public String subKey() { return "contracts.sub"; }
 
     @Override

@@ -14,6 +14,7 @@ import chipforge.sim.Build;
 import chipforge.sim.Contract;
 import chipforge.sim.Market;
 import chipforge.sim.Simulator;
+import chipforge.ui.modal.NameModal;
 import chipforge.ui.modal.PartPickerModal;
 
 /** Aba 1: montar o PC do contrato selecionado. */
@@ -30,6 +31,9 @@ public final class WorkshopPanel implements Panel {
 
     @Override
     public String titleKey() { return "workshop.title"; }
+
+    @Override
+    public String shortKey() { return "tab.workshop"; }
 
     @Override
     public String subKey() { return "workshop.sub"; }
@@ -58,19 +62,32 @@ public final class WorkshopPanel implements Panel {
         int leftW = w - sideW - 16;
 
         int top = y;
-        if (st.active.size() > 1) {
+        {
             int cx = x;
             for (Contract other : st.active) {
                 String label = other.client + " · " + other.model().name();
                 int cw = ui.chipWidth(label);
+                if (cx + cw > x + leftW - 174) break;
                 if (ui.chipSized(label, cx, top, cw, 26, other.id == c.id)) {
                     screen.selectContract(other.id);
                     Audio.click();
                 }
                 cx += cw + 6;
             }
-            top += 34;
         }
+        final Contract cc0 = c;
+        final Map<String, Part> pp0 = new LinkedHashMap<>(parts);
+        if (ui.button(I18n.t("workshop.register"), x + leftW - 166, top, 166, 26,
+                Ui.Kind.GOLD, est.complete, 9)) {
+            screen.open(new NameModal("name.productTitle", "name.productHint", true,
+                    NameModal.randomProductName(), nm -> {
+                        ProductsPanel.register(st, nm, cc0, pp0, est.quality);
+                        screen.tab = screen.panels.length - 1;
+                        screen.toast(I18n.t("products.registered", "name", nm), 1);
+                        Audio.levelUp();
+                    }));
+        }
+        top += 34;
 
         /* ---- slots de componentes ---- */
         int cols = 3;
@@ -90,7 +107,30 @@ public final class WorkshopPanel implements Panel {
         if (fy + 26 < y + h) {
             ui.fill(x, fy, leftW, 24, Palette.alpha(Palette.BLACK, 90));
             ui.border(x, fy, leftW, 24, Palette.LINE, 1);
-            ui.textClip(I18n.t("workshop.tab_hint"), x + 10, fy + 7, leftW - 330, 9, Palette.DIMMER);
+            if (!st.products.isEmpty()) {
+                ui.text(I18n.t("products.myModels"), x + 10, fy + 7, 9, Palette.CYAN);
+                int chx = x + 10 + ui.textWidth(I18n.t("products.myModels"), 9) + 10;
+                int shown = 0;
+                for (chipforge.data.OwnedProduct pr : st.products) {
+                    if (shown >= 4) break;
+                    int cwid = ui.chipWidth(pr.name);
+                    if (chx + cwid > x + leftW - 200) break;
+                    if (ui.chipSized(pr.name, chx, fy, cwid, 20, false)) {
+                        for (Map.Entry<String, String> e : pr.parts.entrySet()) {
+                            if (PartCatalog.get(e.getValue()) != null) st.draft(c.id).put(e.getKey(), e.getValue());
+                        }
+                        screen.toast(I18n.t("products.applied", "name", pr.name), 1);
+                        Audio.click();
+                    }
+                    chx += cwid + 6;
+                    shown++;
+                }
+                if (shown == 0) {
+                    ui.text(I18n.t("workshop.tab_hint"), x + 10, fy + 7, 9, Palette.DIMMER);
+                }
+            } else {
+                ui.textClip(I18n.t("workshop.tab_hint"), x + 10, fy + 7, leftW - 330, 9, Palette.DIMMER);
+            }
             ui.textRight(I18n.t("market.invTitle") + ": " + st.inventoryCount() + " · "
                     + I18n.moneyShort(st.inventoryValue()), x + leftW - 10, fy + 7, 9, Palette.DIM);
         }
@@ -214,6 +254,10 @@ public final class WorkshopPanel implements Panel {
                 Audio.error();
             }
         }
+    }
+
+    private int panelsCount() {
+        return screen.panels.length;
     }
 
     @Override

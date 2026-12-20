@@ -44,6 +44,7 @@ public final class App {
     private MenuScreen menu;
     private GameScreen game;
     private Scene scene = Scene.MENU;
+    private String lastCompany;
 
     private boolean clickPending, pressPending;
     private int wheelPending;
@@ -168,10 +169,19 @@ public final class App {
         menu.onLoadGame = this::loadGame;
     }
 
-    private void newGame() {
+    private void newGame(String company) {
         GameState st = GameState.newGame(new java.util.Random());
+        if (company != null && !company.trim().isEmpty()) {
+            st.company = company.trim();
+            lastCompany = st.company;
+        } else if (lastCompany != null) {
+            st.company = lastCompany;
+        }
         startGame(st);
-        if (game != null) game.toast(I18n.t("level.upTitle", "n", 1) + " · " + I18n.t("level.name1"), 1);
+        if (game != null) {
+            game.toast(I18n.t("toast.welcomeCompany", "name", st.companyName()), 1);
+            game.toast(I18n.t("level.upTitle", "n", 1) + " · " + I18n.t("level.name1"), 1);
+        }
     }
 
     private void loadGame(GameState st) {
@@ -187,7 +197,7 @@ public final class App {
             newMenu();
             Audio.click();
         };
-        game.onRestart = this::newGame;
+        game.onRestart = () -> newGame(lastCompany);
         scene = Scene.GAME;
     }
 

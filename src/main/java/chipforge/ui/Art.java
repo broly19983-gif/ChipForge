@@ -14,6 +14,61 @@ public final class Art {
 
     private static BufferedImage bedroom;
     private static boolean tried;
+    private static final java.util.Map<String, BufferedImage> cache = new java.util.HashMap<>();
+    private static final java.util.Set<String> missing = new java.util.HashSet<>();
+
+    /** Cenário do momento da carreira: garagem -> quarto -> laboratório. */
+    public static BufferedImage scene(int level) {
+        if (level <= 3) return load("bg-garage");
+        if (level <= 6) return bedroom();
+        return load("bg-lab");
+    }
+
+    public static String sceneNameKey(int level) {
+        if (level <= 3) return "scene.place.garage";
+        if (level <= 6) return "scene.place.bedroom";
+        return "scene.place.lab";
+    }
+
+    public static BufferedImage portrait() {
+        return load("portrait-player");
+    }
+
+    /** Carrega um PNG de assets/ (arquivo ou classpath), com cache. */
+    public static BufferedImage load(String name) {
+        BufferedImage img = cache.get(name);
+        if (img != null) return img;
+        if (missing.contains(name)) return placeholder();
+        String file = name + ".png";
+        String[] paths = {
+                "assets/" + file,
+                "../assets/" + file,
+                System.getProperty("user.dir") + "/assets/" + file,
+                System.getProperty("user.dir") + "/../assets/" + file
+        };
+        for (String p : paths) {
+            try {
+                File f = new File(p);
+                if (f.isFile()) {
+                    img = ImageIO.read(f);
+                    if (img != null) break;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        if (img == null) {
+            try (java.io.InputStream in = Art.class.getResourceAsStream("/assets/" + file)) {
+                if (in != null) img = ImageIO.read(in);
+            } catch (Exception ignored) {
+            }
+        }
+        if (img == null) {
+            missing.add(name);
+            return placeholder();
+        }
+        cache.put(name, img);
+        return img;
+    }
 
     public static BufferedImage bedroom() {
         if (tried) return bedroom;
