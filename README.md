@@ -95,7 +95,7 @@ java -jar ChipForge.jar
 O projeto inclui dois utilitários de linha de comando:
 
 ```bash
-# gera as 14 telas principais em PNG (modo headless, ótimo para revisar layout)
+# gera as 15 telas principais em PNG (modo headless, ótimo para revisar layout)
 java -Djava.awt.headless=true -cp out/classes chipforge.tools.Snapshots pasta/de/saida
 ```
 
@@ -270,6 +270,10 @@ src/main/java/chipforge/
 | Equipe | Novo nível |
 |---|---|
 | ![](docs/screenshots/05-equipe.png) | ![](docs/screenshots/13-nivel.png) |
+
+Ajuda rápida (**F1**) e configurações (**☰**) ficam sempre a um clique:
+
+![Ajuda](docs/screenshots/15-ajuda.png)
 
 ## English
 

@@ -21,6 +21,7 @@ import chipforge.ui.Ui;
 import chipforge.ui.modal.BenchModal;
 import chipforge.ui.modal.PartPickerModal;
 import chipforge.ui.modal.EndModal;
+import chipforge.ui.modal.HelpModal;
 import chipforge.ui.modal.LevelUpModal;
 import chipforge.ui.modal.SavesModal;
 import chipforge.ui.modal.SettingsModal;
@@ -107,6 +108,10 @@ public final class Snapshots {
         game.modal = null;
         game.open(new EndModal(st, false, () -> {}, () -> {}, () -> {}));
         shot(game, dir + "/14-fim.png");
+
+        game.modal = null;
+        game.open(new HelpModal());
+        shot(game, dir + "/15-ajuda.png");
 
         game.modal = null;
         Build.Result r = Build.evaluate(st, c, st.chosenParts(c.id), 0.8);
