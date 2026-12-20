@@ -101,7 +101,17 @@ public final class App {
             }
         });
 
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        frame.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                if (scene == Scene.GAME && game != null) {
+                    chipforge.core.Saves.write(0, game.st);
+                }
+                frame.dispose();
+                System.exit(0);
+            }
+        });
         frame.setContentPane(canvas);
         frame.pack();
         frame.setLocationRelativeTo(null);
