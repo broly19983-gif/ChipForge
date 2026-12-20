@@ -1505,6 +1505,18 @@ public final class I18n {
         put(PT, EN, ES, "name.create", "Registrar", "Register", "Registrar");
         put(PT, EN, ES, "menu.slogan", "DIA 1: GARAGEM. DIA 100: IMPÉRIO.",
                 "DAY 1: GARAGE. DAY 100: EMPIRE.", "DÍA 1: GARAJE. DÍA 100: IMPERIO.");
+        put(PT, EN, ES, "guide.label", "Passo {n}/{total}", "Step {n}/{total}", "Paso {n}/{total}");
+        put(PT, EN, ES, "guide.step0", "Aceite um contrato na aba Contratos",
+                "Accept a contract in the Contracts tab", "Acepta un contrato en la pestaña Contratos");
+        put(PT, EN, ES, "guide.step1", "Escolha uma peça para cada slot (clique nos quadros)",
+                "Pick a part for every slot (click the boxes)", "Elige una pieza por ranura (clic en los cuadros)");
+        put(PT, EN, ES, "guide.step2", "Clique em Montar + testar e pare na faixa verde",
+                "Hit Build + test and stop on the green band", "Pulsa Montar + probar y para en la banda verde");
+        put(PT, EN, ES, "guide.step3", "Dê um nome ao projeto com Registrar modelo",
+                "Name the design with Register model", "Nombra el diseño con Registrar modelo");
+        put(PT, EN, ES, "guide.step4", "Na aba Produtos, produza 1 unidade para a vitrine",
+                "In the Products tab, produce 1 unit for the showcase",
+                "En la pestaña Productos, produce 1 unidad para la vitrina");
         put(PT, EN, ES, "level.company", "Marca: {name}", "Brand: {name}", "Marca: {name}");
         put(PT, EN, ES, "menu.you", "você", "you", "tú");
         put(PT, EN, ES, "toast.welcomeCompany", "Bem-vindo à {name}!", "Welcome to {name}!", "¡Bienvenido a {name}!");

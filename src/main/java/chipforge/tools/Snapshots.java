@@ -63,6 +63,7 @@ public final class Snapshots {
         st.day = 4;
         st.tempC = 31;
         st.company = "NEXUS TECH";
+        st.guideStep = 2;
         st.rp = 9;
         st.infra.put("solar", 1);
         st.staff.add(chipforge.data.StaffCatalog.random(3, new Random(3)));

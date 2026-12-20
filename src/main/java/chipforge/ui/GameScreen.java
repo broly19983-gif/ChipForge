@@ -206,6 +206,7 @@ public final class GameScreen {
     public void update(double dt) {
         toasts.update(dt);
         if (statusTimer > 0) statusTimer -= dt;
+        updateGuide();
         for (Panel p : panels) p.update(dt);
         if (modal != null) {
             modal.update(dt);
@@ -426,12 +427,41 @@ public final class GameScreen {
         p.render(ui, cx, cy, cw, ch);
     }
 
+    /** guia dos primeiros passos: mostra o próximo objetivo no rodapé */
+    private void updateGuide() {
+        if (st.guideStep < 0) return;
+        if (st.day > 12) {
+            st.guideStep = -1;
+            return;
+        }
+        if (st.guideStep == 0 && !st.active.isEmpty()) st.guideStep = 1;
+        if (st.guideStep == 1 && draftComplete()) st.guideStep = 2;
+        if (st.guideStep == 2 && st.unitsBuilt > 0) st.guideStep = 3;
+        if (st.guideStep == 3 && !st.products.isEmpty()) st.guideStep = 4;
+        if (st.guideStep == 4 && st.showcaseTotal() > 0) st.guideStep = -1;
+    }
+
+    private boolean draftComplete() {
+        Contract c = contract();
+        if (c == null) return false;
+        for (String cat : c.model().cats) {
+            if (st.draft(c.id).get(cat) == null) return false;
+        }
+        return true;
+    }
+
     private void drawStatus(Ui ui) {
         int y = Ui.H - STATUS_H;
         ui.fill(0, y, Ui.W, STATUS_H, new Color(0x08, 0x0E, 0x16));
         ui.fill(0, y, Ui.W, 2, Palette.alpha(Palette.BLACK, 200));
         String msg = statusMsg != null && !statusMsg.isEmpty() ? statusMsg : I18n.t("level.desc");
-        ui.textClip(msg, 14, y + 7, Ui.W - 420, 9, Palette.DIM);
+        boolean guide = st.guideStep >= 0;
+        if (guide) {
+            ui.text(I18n.t("guide.label", "n", st.guideStep + 1, "total", 5), 14, y + 7, 9, Palette.AMBER);
+            msg = I18n.t("guide.step" + st.guideStep);
+        }
+        ui.textClip(msg, guide ? 120 : 14, y + 7, Ui.W - 420, 9,
+                guide ? Palette.alpha(Palette.INK, 230) : Palette.DIM);
         ui.textRight("1-7 · ESPACO · ESC · S · M · N", Ui.W - 14, y + 7, 9, Palette.DIMMER);
     }
 

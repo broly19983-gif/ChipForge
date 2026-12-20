@@ -44,6 +44,7 @@ public final class GameState implements Serializable {
     public boolean gameOver = false;
     public boolean won = false;
     public boolean tutorialSeen = false;
+    public int guideStep = 0;
 
     /* estatísticas */
     public double totalRevenue = 0;
@@ -82,6 +83,7 @@ public final class GameState implements Serializable {
         day = o.day; level = o.level; score = o.score; rep = o.rep; rp = o.rp;
         cash = o.cash; debt = o.debt; hoursLeft = o.hoursLeft; tempC = o.tempC;
         negativeDays = o.negativeDays; gameOver = o.gameOver; won = o.won; tutorialSeen = o.tutorialSeen;
+        guideStep = o.guideStep;
         totalRevenue = o.totalRevenue; totalExpense = o.totalExpense;
         unitsBuilt = o.unitsBuilt; contractsDone = o.contractsDone;
         contractsFailed = o.contractsFailed; contractsAbandoned = o.contractsAbandoned;
@@ -161,6 +163,14 @@ public final class GameState implements Serializable {
         Market.rollDay(s, rnd);
         for (int i = 0; i < 2; i++) s.candidates.add(StaffCatalog.random(1, rnd));
         ContractFactory.refillOffers(s, rnd);
+        if (!s.offers.isEmpty()) {
+            // começa com um pedido já aceito para o jogador ter o que fazer
+            Contract first = s.offers.get(0);
+            if (s.active.size() < s.maxActive()) {
+                s.active.add(first);
+                s.offers.remove(first);
+            }
+        }
         s.cashHistory.add(s.cash);
         s.addLedger(I18n.t("finance.start"), s.cash);
         return s;

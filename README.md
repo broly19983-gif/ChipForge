@@ -132,6 +132,8 @@ fluxo por teclado.
 
 Esta é a parte "crie o seu próprio hardware":
 
+- **Guia dos primeiros passos**: um roteiro curto no rodapé (aceite um contrato → escolha as peças →
+  monte e teste → registre o modelo → produza para a vitrine) ensina o fluxo sem menu de tutorial.
 - **Nome da marca**: escolhido no começo do jogo (campo de texto com teclado) e exibido na cena,
   nos produtos e nos relatórios. Dá para sortear um nome pronto se preferir.
 - **Modelos próprios**: depois de montar um PC na oficina, o botão **Registrar modelo** abre uma
