@@ -1455,6 +1455,8 @@ public final class I18n {
                         + "Cada cliente tiene un uso: elige piezas con afinidad y calidad sobre el mínimo. "
                         + "Duerme para cambiar el día: llegan pedidos, cambia el mercado y vencen las cuentas. "
                         + "Invierte en investigación, equipo e infraestructura para producir más rápido.");
+        put(PT, EN, ES, "level.perk", "Nível {n}: novos modelos e vagas liberados",
+                "Level {n}: new models and slots unlocked", "Nivel {n}: nuevos modelos y puestos");
         put(PT, EN, ES, "settings.danger", "Zona de perigo", "Danger zone", "Zona de peligro");
         put(PT, EN, ES, "market.supplier", "Fornecedor", "Supplier", "Proveedor");
         put(PT, EN, ES, "market.supplyLeft", "restam {n}", "{n} left", "quedan {n}");

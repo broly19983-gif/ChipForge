@@ -161,9 +161,44 @@ public final class Icons {
             "..#..#.."
     };
 
-    /** Glifo pequeno usado nos botões do menu principal. */
+    private static final String[] AVATAR = {
+            "..####..",
+            ".######.",
+            "##.##.##",
+            ".######.",
+            "..####..",
+            ".######.",
+            "########",
+            "##....##"
+    };
+
+    /** Retrato 8x8 de um funcionário, colorido por função. */
+    public static void avatar(Ui ui, int seed, int x, int y, int size, Color c) {
+        int px = Math.max(2, size / AVATAR.length);
+        for (int row = 0; row < AVATAR.length; row++) {
+            for (int col = 0; col < AVATAR[row].length(); col++) {
+                if (AVATAR[row].charAt(col) == '#') {
+                    Color tone = row < 4 ? c : Palette.mix(c, Palette.BG, 0.35);
+                    ui.fill(x + col * px, y + row * px, px, px, tone);
+                }
+            }
+        }
+    }
+
+    private static final String[] STAR = {
+            "...##...",
+            "...##...",
+            "########",
+            ".######.",
+            "..####..",
+            ".##..##.",
+            ".#....#.",
+            "........"
+    };
+
+    /** Glifo pequeno usado nos botões do menu e no level up. */
     public static void glyph(Ui ui, int kind, int x, int y, int size, Color c) {
-        String[] pat = kind == 0 ? PLAY : kind == 1 ? SAVE : GEAR;
+        String[] pat = kind == 0 ? PLAY : kind == 1 ? SAVE : kind == 2 ? GEAR : STAR;
         int px = Math.max(2, size / pat.length);
         for (int row = 0; row < pat.length; row++) {
             for (int col = 0; col < pat[row].length(); col++) {

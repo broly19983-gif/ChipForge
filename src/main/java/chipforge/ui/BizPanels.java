@@ -62,11 +62,13 @@ final class TeamPanel implements Panel {
             if (ry + 58 > ly + h - 30) break;
             ui.fill(x + 8, ry, leftW - 16, 54, new Color(0x10, 0x1A, 0x28));
             ui.border(x + 8, ry, leftW - 16, 54, new Color(0x2A, 0x4A, 0x60), 2);
-            ui.textClip(s.name, x + 18, ry + 8, 220, 13, Palette.WHITE);
-            ui.textClip(s.roleName(), x + 18, ry + 26, 220, 10, Palette.CYAN);
-            skill(ui, s.skill, x + 18, ry + 40);
-            ui.textClip(s.effectText(), x + 140, ry + 26, 300, 10, Palette.DIM);
-            ui.text(I18n.t("team.salary", "v", I18n.money(s.salary)), x + 140, ry + 8, 10, Palette.AMBER);
+            ui.fill(x + 14, ry + 9, 36, 36, new Color(0x0B, 0x14, 0x20));
+            Icons.avatar(ui, s.name.hashCode(), x + 18, ry + 12, 28, avatarColor(s));
+            ui.textClip(s.name, x + 60, ry + 8, 200, 13, Palette.WHITE);
+            ui.textClip(s.roleName(), x + 60, ry + 25, 200, 10, Palette.CYAN);
+            skill(ui, s.skill, x + 60, ry + 40);
+            ui.textClip(s.effectText(), x + 190, ry + 25, 290, 10, Palette.DIM);
+            ui.text(I18n.t("team.salary", "v", I18n.money(s.salary)), x + 190, ry + 7, 10, Palette.AMBER);
             if (ui.button(I18n.t("team.fire"), x + leftW - 108, ry + 12, 88, 30, Ui.Kind.DANGER, true, 10)) {
                 final Staff target = s;
                 screen.open(new ConfirmModal(I18n.t("team.fire"), target.name + " · " + target.roleName(),
@@ -90,12 +92,14 @@ final class TeamPanel implements Panel {
             if (ry + 110 > ly + h - 30) break;
             ui.fill(cx + 8, ry, cw - 16, 108, new Color(0x10, 0x1A, 0x28));
             ui.border(cx + 8, ry, cw - 16, 108, Palette.LINE, 2);
-            ui.textClip(s.name, cx + 18, ry + 8, cw - 40, 13, Palette.WHITE);
-            ui.textClip(s.roleName(), cx + 18, ry + 26, cw - 40, 10, Palette.CYAN);
-            skill(ui, s.skill, cx + 18, ry + 42);
-            ui.textClip(s.effectText(), cx + 18, ry + 58, cw - 36, 9, Palette.GREEN);
-            ui.text(I18n.t("team.salary", "v", I18n.money(s.salary)), cx + 18, ry + 76, 10, Palette.AMBER);
-            ui.text(I18n.t("team.hireCost", "v", I18n.money(StaffCatalog.hireFee(s))), cx + 150, ry + 76, 9, Palette.DIM);
+            ui.fill(cx + 16, ry + 12, 46, 46, new Color(0x0B, 0x14, 0x20));
+            Icons.avatar(ui, s.name.hashCode(), cx + 19, ry + 15, 40, avatarColor(s));
+            ui.textClip(s.name, cx + 72, ry + 8, cw - 96, 13, Palette.WHITE);
+            ui.textClip(s.roleName(), cx + 72, ry + 25, cw - 96, 10, Palette.CYAN);
+            skill(ui, s.skill, cx + 72, ry + 41);
+            ui.textClip(s.effectText(), cx + 72, ry + 56, cw - 96, 9, Palette.GREEN);
+            ui.text(I18n.t("team.salary", "v", I18n.money(s.salary)), cx + 72, ry + 76, 10, Palette.AMBER);
+            ui.text(I18n.t("team.hireCost", "v", I18n.money(StaffCatalog.hireFee(s))), cx + 210, ry + 76, 9, Palette.DIM);
 
             boolean room = st.staff.size() < st.capacity();
             boolean cash = st.cash >= StaffCatalog.hireFee(s);
@@ -107,6 +111,18 @@ final class TeamPanel implements Panel {
                 Audio.accept();
                 break;
             }
+        }
+    }
+
+    private static java.awt.Color avatarColor(Staff s) {
+        String role = s.role == null ? "" : s.role;
+        switch (role) {
+            case "builder": return Palette.CYAN;
+            case "tech": return Palette.GREEN;
+            case "sales": return Palette.AMBER;
+            case "researcher": return Palette.VIOLET;
+            case "electrician": return Palette.PINK;
+            default: return Palette.mix(Palette.CYAN, Palette.AMBER, (Math.abs(s.name.hashCode()) % 100) / 100.0);
         }
     }
 
