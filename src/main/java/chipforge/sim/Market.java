@@ -65,8 +65,24 @@ public final class Market {
         }
         for (Part p : PartCatalog.all()) {
             int base = 2 + rnd.nextInt(5);
-            if (rnd.nextDouble() < 0.16) base = 0;       // fornecedor sem estoque
+            if (rnd.nextDouble() < 0.10) base = 0;       // fornecedor sem estoque
             st.supply.put(p.id, base);
+        }
+        // nenhuma categoria fica totalmente sem opção no dia
+        for (String cat : Cats.ALL) {
+            boolean any = false;
+            for (Part p : PartCatalog.all()) {
+                if (p.cat.equals(cat) && st.supply.getOrDefault(p.id, 0) > 0) {
+                    any = true;
+                    break;
+                }
+            }
+            if (any) continue;
+            Part cheapest = null;
+            for (Part p : PartCatalog.visible(cat, st.level, 99)) {
+                if (cheapest == null || price(st, p) < price(st, cheapest)) cheapest = p;
+            }
+            if (cheapest != null) st.supply.put(cheapest.id, 2);
         }
     }
 

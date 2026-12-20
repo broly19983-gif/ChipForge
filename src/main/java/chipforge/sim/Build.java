@@ -115,7 +115,7 @@ public final class Build {
             r.issues.add(I_CASE);
         }
 
-        double q = 40;
+        double q = 45;
         q += Math.max(0, Math.min(1, (r.avgTier - 1) / 3.0)) * 38;
         q += r.fit * 12;
         if (r.avgTier < model.reqTier) q -= (model.reqTier - r.avgTier) * 20;
@@ -130,7 +130,7 @@ public final class Build {
         }
         q += st.qualityBonus();
         q -= st.heatPenalty();
-        q += Math.max(0, Math.min(1, benchScore)) * 18;
+        q += Math.max(0, Math.min(1, benchScore)) * 16;
 
         if (r.fatal) q = Math.min(q, 30);
         if (!r.complete) q = Math.min(q, 20);

@@ -86,7 +86,7 @@ public final class Simulator {
         boolean late = c.isLate(st.day);
         o.late = late;
         double q = r.quality;
-        double pay = c.unitPrice * (0.68 + 0.40 * q / 100) * (1 + r.fit * 0.12) * st.payoutMult();
+        double pay = c.unitPrice * (0.72 + 0.40 * q / 100) * (1 + r.fit * 0.12) * st.payoutMult();
         if (q < c.minQuality) pay *= 0.75;
         if (late) pay *= 0.88;
         pay = Math.round(pay);
@@ -227,7 +227,9 @@ public final class Simulator {
                 double price = Market.price(st, p);
                 double tierGap = Math.abs(p.tier - target);
                 if (p.tier < target - 1) continue;
-                double score = price + tierGap * 900;
+                // peças já em estoque ou disponíveis no fornecedor são bem mais úteis
+                boolean usable = st.stock(p.id) > 0 || Market.stockToday(st, p) > 0;
+                double score = price + tierGap * 900 + (usable ? 0 : 60000);
                 if (score < bestScore) {
                     bestScore = score;
                     best = p;

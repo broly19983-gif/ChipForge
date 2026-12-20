@@ -104,7 +104,7 @@ public final class ContractFactory {
         if (model.id.equals(ModelCatalog.CREATOR)) qty = Math.min(qty, 3);
 
         double bom = estimateBom(st, model);
-        double unit = bom * (1.32 + 0.016 * st.level) * per.payMult + model.hours * 44;
+        double unit = bom * (1.38 + 0.016 * st.level) * per.payMult + model.hours * 44;
         unit = Math.round(unit / 10) * 10;
 
         int estHours = qty * model.hours;
